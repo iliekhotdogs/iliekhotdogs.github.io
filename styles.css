@@ -2,6 +2,7 @@
  * hero: Ledge · nav: edge-aligned · footer: mast · imagery: none · signature: the project index set as a printed almanac sheet
  * axes: mid/grotesk-sans/chromatic-magenta · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H4 E4 S4 R4 V4 · weakest: P, a portfolio argues little by itself; led with dated, checkable project facts instead of a self-description */
+/* Hallmark · dismissed 58 · the owner asked for the workflow benchmark and its lessons; the page count includes the results table of test figures */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -78,6 +79,18 @@ h1, h2, h3 { color: var(--color-ink); }
 .row p { font-size: var(--text-lg); line-height: 1.45; max-width: 52ch; }
 .row a { display: inline-flex; align-items: center; min-height: 44px; }
 
+/* the workflow benchmark: results on the sheet, lessons beside */
+.bench { padding-bottom: var(--section-gap); }
+.bench .lead { margin-top: var(--space-lg); max-width: 60ch; }
+.bench__in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: start; margin-top: var(--space-2xl); }
+.results tbody th { font-size: var(--text-md); white-space: normal; }
+.results .num { padding-right: var(--space-md); }
+.results .num:last-child { padding-right: 0; }
+.results .is-lead th, .results .is-lead .num { color: var(--color-accent); }
+.lessons { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); justify-items: start; font-size: var(--text-lg); line-height: 1.45; }
+.lessons b { font: 600 1em/1.45 var(--font-display); color: var(--color-ink); }
+.lessons a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-md); }
+
 /* contact, on a paper step */
 .contact { background: var(--color-paper-2); border-top: var(--rule-bar) solid var(--color-rule-2); padding-block: var(--section-gap-s); }
 .contact__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: end; }
@@ -93,7 +106,7 @@ h1, h2, h3 { color: var(--color-ink); }
 
 @media (max-width: 60rem) {
   .hero__in { min-height: 0; max-height: none; }
-  .hero__base, .case__in, .row, .contact__in { grid-template-columns: minmax(0, 1fr); }
+  .hero__base, .case__in, .row, .contact__in, .bench__in { grid-template-columns: minmax(0, 1fr); }
   .hero__base { gap: var(--space-lg); }
   .row { gap: var(--space-sm); }
   .foot__links small { margin-left: 0; }
@@ -106,4 +119,6 @@ h1, h2, h3 { color: var(--color-ink); }
   .index tbody th, .index td { display: block; padding: 0; border: 0; white-space: normal; }
   .index .num { text-align: left; font-size: var(--text-sm); }
   .rules > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .results td::before { content: attr(data-label) ": "; font-family: var(--font-body); color: var(--color-muted); }
+  .results .is-lead td::before { color: inherit; }
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wesley Pang: projects built with AI agents</title>
-<meta name="description" content="Five projects by Wesley Pang, a first-year BBA student at SFU Beedie: a stock research bot, a fitness coach app, a NASA Space Apps entry, an agent skill eval and a personal assistant.">
+<meta name="description" content="Six projects by Wesley Pang, a first-year BBA student at SFU Beedie: a stock research bot, a fitness coach app, a NASA Space Apps entry, an agent workflow benchmark, a skill eval and a personal assistant.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -48,9 +48,15 @@
           </tr>
           <tr>
             <th scope="row"><a href="#stardew">Stardew Earth</a></th>
-            <td>Ten-year crop forecasts for a real farm, on NASA weather</td>
+            <td>Hackathon entry: ten-year crop forecasts on NASA weather</td>
             <td>Next.js, three.js, FastAPI</td>
             <td class="num"><time datetime="2026-11-11">2026-11-11</time></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#workflow">SGA Workflow</a></th>
+            <td>Multi-agent workflow, benchmarked against one agent</td>
+            <td>Python, Orca</td>
+            <td class="num"><time datetime="2026-12-02">2026-12-02</time></td>
           </tr>
           <tr>
             <th scope="row"><a href="#eval">Skill eval</a></th>
@@ -60,7 +66,7 @@
           </tr>
           <tr>
             <th scope="row"><a href="#hermes">Hermes assistant</a></th>
-            <td>Personal assistant with specialist profiles, run from Discord</td>
+            <td>Wesley’s own assistant setup, run from Discord</td>
             <td>Hermes Agent</td>
             <td class="num"><time datetime="2026-09-26">2026-09-26</time></td>
           </tr>
@@ -121,7 +127,7 @@
       <article class="row" id="stardew">
         <h3>Stardew Earth</h3>
         <div>
-          <p>A team entry for NASA Space Apps 2026 in Vancouver. Two farms, three crop rotations, ten years of replayed NASA weather.</p>
+          <p>Built with a team at the NASA Space Apps 2026 hackathon in Vancouver. Two farms, three crop rotations, ten years of replayed NASA weather.</p>
           <a href="https://github.com/maisinxyz/NASA-Space-Apps-Challenge">Stardew Earth repository</a>
         </div>
       </article>
@@ -134,10 +140,40 @@
       <article class="row" id="hermes">
         <h3>Hermes assistant</h3>
         <div>
-          <p>The setup behind a personal assistant on Discord, cleaned of private data so anyone can clone it.</p>
+          <p>Wesley’s own personal assistant setup, used through Discord. Shared with private data removed, so anyone can clone it.</p>
           <a href="https://github.com/iliekhotdogs/wesley-hermes">Hermes repository</a>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="bench" id="workflow">
+  <div class="container">
+    <h2>A workflow, built then benchmarked</h2>
+    <p class="lead">SGA Workflow gives AI agents a fixed process: plan, parallel workers, review. One agent alone matched it on three of four tasks.</p>
+    <div class="bench__in">
+      <div class="sheet">
+        <table class="index results">
+          <caption>Hidden tests passed, and minutes taken</caption>
+          <thead>
+            <tr><th scope="col">Task</th><th scope="col" class="num">One agent</th><th scope="col" class="num">Minutes</th><th scope="col" class="num">Workflow</th><th scope="col" class="num">Minutes</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Fix a version-range bug</th><td class="num" data-label="One agent">23 of 23</td><td class="num" data-label="One agent, minutes">0.6</td><td class="num" data-label="Workflow">23 of 23</td><td class="num" data-label="Workflow, minutes">0.6 to 2.8</td></tr>
+            <tr><th scope="row">Split reports at midnight</th><td class="num" data-label="One agent">22 of 22</td><td class="num" data-label="One agent, minutes">1.0 to 1.2</td><td class="num" data-label="Workflow">22 of 22</td><td class="num" data-label="Workflow, minutes">1.5 to 3.2</td></tr>
+            <tr><th scope="row">Build invoicing</th><td class="num" data-label="One agent">20 of 20</td><td class="num" data-label="One agent, minutes">1.8 to 2.0</td><td class="num" data-label="Workflow">20 of 20</td><td class="num" data-label="Workflow, minutes">7.7 to 78.2</td></tr>
+            <tr class="is-lead"><th scope="row">Add mid-cycle plan changes</th><td class="num" data-label="One agent">8 of 10</td><td class="num" data-label="One agent, minutes">0.8</td><td class="num" data-label="Workflow">10 of 10</td><td class="num" data-label="Workflow, minutes">36.3 to 82.9</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">22 runs on 8 December 2026. The agents never saw the tests. Minutes are wall clock.</p>
+      </div>
+      <div class="lessons">
+        <p><b>Measure first.</b> Structure looked like it had to help. The hidden tests showed a tie on three tasks.</p>
+        <p><b>Process has a price.</b> The same job took up to 83 minutes instead of one.</p>
+        <p><b>Keep what paid.</b> The one win was a date bug outside the task, which the single agent missed twice. A second look at nearby code is worth keeping.</p>
+        <a href="https://github.com/iliekhotdogs/sga-workflow">SGA Workflow repository</a>
+      </div>
     </div>
   </div>
 </section>
@@ -161,6 +197,7 @@
       <a href="#top">Projects</a>
       <a href="#case">Research bot</a>
       <a href="#work">More builds</a>
+      <a href="#workflow">Benchmark</a>
       <a href="https://github.com/iliekhotdogs">GitHub</a>
       <small>Last updated December 2026.</small>
     </div>
