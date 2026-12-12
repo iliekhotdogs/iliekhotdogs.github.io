@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wesley Pang: projects built with AI agents</title>
+<meta name="description" content="Five projects by Wesley Pang: a stock research bot, a fitness coach app, a NASA Space Apps entry, an agent skill eval and a personal assistant.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="wordmark" href="#top" aria-label="Wesley Pang, home">Wesley Pang</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="container hero__in">
+    <div class="sheet">
+      <table class="index">
+        <caption>Projects, 2026</caption>
+        <thead>
+          <tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Built with</th><th scope="col" class="num">Started</th></tr>
+        </thead>
+        <tbody>
+          <tr class="is-lead">
+            <th scope="row"><a href="#case">Research bot</a></th>
+            <td>Grades stock ideas and scores every call against SPY</td>
+            <td>Python, SQLite</td>
+            <td class="num"><time datetime="2026-10-13">2026-10-13</time></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#fitcoach">FitCoach</a></th>
+            <td>Strength coach that links gym progress to food logging</td>
+            <td>Expo, React Native, Supabase</td>
+            <td class="num"><time datetime="2026-10-02">2026-10-02</time></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#stardew">Stardew Earth</a></th>
+            <td>Ten-year crop forecasts for a real farm, on NASA weather</td>
+            <td>Next.js, three.js, FastAPI</td>
+            <td class="num"><time datetime="2026-11-11">2026-11-11</time></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#eval">Skill eval</a></th>
+            <td>Tests an agent skill on a smaller model, in a sandbox</td>
+            <td>Python, Claude Code</td>
+            <td class="num"><time datetime="2026-11-16">2026-11-16</time></td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="#hermes">Hermes assistant</a></th>
+            <td>Personal assistant with specialist profiles, run from Discord</td>
+            <td>Hermes Agent</td>
+            <td class="num"><time datetime="2026-09-26">2026-09-26</time></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="hero__base">
+      <h1>Built with agents,<br>then measured.</h1>
+      <div class="hero__say">
+        <p class="lead">Wesley Pang is a student building apps, bots and agent tooling.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://github.com/iliekhotdogs">Open GitHub</a>
+          <a class="btn" href="#case">Read the case</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case" id="case">
+  <div class="container case__in">
+    <div class="case__text">
+      <h2>A bot that grades, never trades.</h2>
+      <p class="lead">It logs each stock idea, then scores it against holding SPY.</p>
+      <p class="case__result">Result so far: <span class="fill" data-fill="research-bot-result">scored calls and return against SPY to be added</span></p>
+    </div>
+
+    <div class="case__file">
+      <pre class="file" aria-label="Research bot commands"><code><b>python3 -m rb</b> grade    <i># grade current holdings A to F</i>
+<b>python3 -m rb</b> scan     <i># scan the watchlist</i>
+<b>python3 -m rb</b> add      <i># log a new idea</i>
+<b>python3 -m rb</b> score    <i># score every call against SPY</i>
+<b>python3 -m rb</b> risk     <i># size the position</i></code></pre>
+      <p class="caption">The whole interface: one module, standard library only.</p>
+
+      <dl class="rules">
+        <div><dt>Entry</dt><dd>Next market open, never the signal bar</dd></div>
+        <div><dt>Costs</dt><dd><span class="num">0.10%</span> a side, on every call</dd></div>
+        <div><dt>Risk</dt><dd><span class="num">1%</span> of the account per idea</dd></div>
+        <div><dt>Verdict</dt><dd>None before <span class="num">30</span> scored calls</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="more" id="work">
+  <div class="container">
+    <h2>Four more builds</h2>
+    <div class="rows">
+      <article class="row" id="fitcoach">
+        <h3>FitCoach</h3>
+        <div>
+          <p>A strength coach for Android and the browser. Every suggestion explains itself, and nothing is logged until you press Accept.</p>
+          <a href="https://github.com/iliekhotdogs/chairman-mao-zedongs-personal-fitness-app">FitCoach repository</a>
+        </div>
+      </article>
+      <article class="row" id="stardew">
+        <h3>Stardew Earth</h3>
+        <div>
+          <p>A team entry for NASA Space Apps 2026 in Vancouver. Two farms, three crop rotations, ten years of replayed NASA weather.</p>
+          <a href="https://github.com/maisinxyz/NASA-Space-Apps-Challenge">Stardew Earth repository</a>
+        </div>
+      </article>
+      <article class="row" id="eval">
+        <h3>Skill eval</h3>
+        <div>
+          <p>A harness that runs one agent skill on a smaller model, headless and sandboxed: three arms, five fixture repositories, about 190 runs.</p>
+        </div>
+      </article>
+      <article class="row" id="hermes">
+        <h3>Hermes assistant</h3>
+        <div>
+          <p>The setup behind a personal assistant on Discord, cleaned of private data so anyone can clone it.</p>
+          <a href="https://github.com/iliekhotdogs/wesley-hermes">Hermes repository</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact__in">
+    <h2>Write to Wesley.</h2>
+    <div class="contact__ways">
+      <p>Email: <span class="fill" data-fill="email">address to be added</span></p>
+      <p>Code: <a href="https://github.com/iliekhotdogs">github.com/iliekhotdogs</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="foot__mark">Wesley Pang</p>
+    <div class="foot__links">
+      <a href="#top">Projects</a>
+      <a href="#case">Research bot</a>
+      <a href="#work">More builds</a>
+      <a href="https://github.com/iliekhotdogs">GitHub</a>
+      <small>Last updated December 2026.</small>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
