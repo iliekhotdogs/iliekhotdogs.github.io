@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")"
+python -I - <<'EOF' || exit 1
+import sys
+from html.parser import HTMLParser
+class P(HTMLParser):
+    VOID={"meta","link","br","img","hr","input","source"}
+    def __init__(s): super().__init__(); s.st=[]; s.bad=[]
+    def handle_starttag(s,t,a):
+        if t not in s.VOID: s.st.append(t)
+    def handle_endtag(s,t):
+        if t in s.VOID: return
+        if s.st and s.st[-1]==t: s.st.pop()
+        else: s.bad.append(t)
+p=P(); p.feed(open("index.html",encoding="utf8").read())
+if p.bad or p.st: print("FAIL: unbalanced tags",p.bad,p.st); sys.exit(1)
+import os
+for f in ("index.html","styles.css","tokens.css","base.css"):
+    if not os.path.getsize(f): print("FAIL: empty",f); sys.exit(1)
+print("html ok")
+EOF
+! grep -rIEq '(\bsk-(ant-|proj-)?[A-Za-z0-9]{24,}|\bgh[pousr]_[A-Za-z0-9]{30,}|\bAKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)' --exclude-dir=.git --exclude-dir=node_modules --exclude=verify . || { echo "FAIL: secret-looking string found"; exit 1; }
